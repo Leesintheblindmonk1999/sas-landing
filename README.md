@@ -37,7 +37,7 @@
 
 `/sas-landing` is the official public landing page for **SAS — Symbiotic Autoprotection System** and its core thresholds **κD = 0.56** (Durante Constant) and **κR = 0.15** (Recovery Threshold).
 
-SAS is a **research-alpha** defensive AI auditing system. It provides structural coherence auditing, semantic rupture detection, batch comparison workflows, experimental interaction stability analysis, and the **SAS Multimetric Tribunal v1.4.2** — a 14-module cascading classifier (7 core + R3.1–R3.7) with structural fingerprint gate, evaluated across 9 domains.
+SAS is a **research-alpha** defensive AI auditing system. It provides structural coherence auditing, semantic rupture detection, batch comparison workflows, experimental interaction stability analysis, and the **SAS Multimetric Tribunal v1.4.2** — a 15-module cascading classifier (7 core + R3.1–R3.8) with structural fingerprint gate, evaluated across 9 domains including code.
 
 This landing page is the public access layer for:
 
@@ -73,7 +73,7 @@ This landing page is the public access layer for:
 |---|---|
 | [`SAS`](https://github.com/Leesintheblindmonk1999/SAS) | Core FastAPI service, scientific engine, API routes, benchmark artifacts, privacy docs, observability stores, and license. |
 | [`sas-landing`](https://github.com/Leesintheblindmonk1999/sas-landing) | Static public website for the standard candidate, demo, benchmark summary, live activity, platform status, CLI onboarding, and commercial routing. |
-| [`SAS-API`](https://github.com/Leesintheblindmonk1999/SAS-API) | Core SAS repository: tribunal classifier with 14 detection modules (7 core + R3.1–R3.7), cascading multiplicative penalty, hash chain, and OTS. |
+| [`SAS-API`](https://github.com/Leesintheblindmonk1999/SAS-API) | Core SAS repository: tribunal classifier with 15 detection modules (7 core + R3.1–R3.8), cascading multiplicative penalty, hash chain, and OTS. |
 | [`sas-client`](https://github.com/Leesintheblindmonk1999/sas-client) | Official Python package and CLI for developers integrating with the hosted or self-hosted SAS API. |
 | [`sas-js`](https://github.com/Leesintheblindmonk1999/sas-js) | Official Node.js/TypeScript SDK, published on npm as `sas-audit-client`. |
 
