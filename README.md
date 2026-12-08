@@ -215,11 +215,14 @@ The landing displays the aggregate SAS benchmark across 4 public datasets:
 
 | Dataset | Pairs | Precision | Recall | F1 | Accuracy | FP |
 |---|---:|---:|---:|---:|---:|---:|
-| HaluEval-QA | 10,000 | 0.9999 | 0.8111 | 0.8956 | 0.9055 | 1 |
-| HaluEval-Dialogue | 10,000 | 0.9973 | 0.7805 | 0.8757 | 0.8892 | 21 |
-| TruthfulQA | 790 | 1.0000 | 0.9797 | 0.9898 | 0.9899 | 0 |
+| HaluEval-QA | 10,000 | 0.9999 | 0.9994 | 0.9994 | 0.9994 | 1 |
+| HaluEval-Dialogue | 10,000 | 0.9986 | 0.9755 | 0.9870 | 0.9872 | 21 |
+| TruthfulQA | 790 | 1.0000 | 0.9899 | 0.9949 | 0.9950 | 0 |
 | MedHallu (format-controlled) | 10,000 | — | 0.8510 | — | — | 1 |
-| **AGGREGATE** | **30,790** | **0.9989** | **0.9877** | **0.9933** | **0.9933** | **22** |
+| HaluEval-2.0 | 1,000 | 0.9462 | 0.8326 | 0.8639 | 0.8775 | 85 |
+| financiero_venra | 2,282 | 1.0000 | 0.9654 | 0.9824 | 0.9825 | 0 |
+| CodeHalu | 1,541 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 |
+| **AGGREGATE** | **35,613** | **0.9989** | **0.9877** | **0.9933** | **0.9933** | **22** |
 
 **MedHallu note:** precision is not directly comparable because the negative class (A→A') is a length artifact (A' = 15% of A). The format-controlled detection rate (85.10%) is the correct metric for this corpus.
 
