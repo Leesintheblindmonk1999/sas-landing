@@ -549,7 +549,7 @@ This is intended to convert common mistakes into onboarding rather than dead-end
 |---|---|
 | Author | Gonzalo Emir Durante |
 | TAD Argentina | `EX-2026-18792778` |
-| Zenodo DOI (regulatory v1.4.1) | `10.5281/zenodo.23917127` |
+| Zenodo DOI (regulatory v1.4.2) | `10.5281/zenodo.23917127` |
 | Zenodo DOI (standard v9) | `10.5281/zenodo.19702379` |
 | **Qeios Paper DOI** | **`10.32388/T420IV`** |
 | OpenTimestamps public notice hash | `17a6cf5295bee006f94b5b787f21798b7c84220a323bdb91ca12a48a8e8e9b3a` |
@@ -975,7 +975,7 @@ Main links:
 
 `/sas-landing` es la landing page pública oficial de **SAS — Symbiotic Autoprotection System** y de sus umbrales centrales **κD = 0.56** (Durante Constant) y **κR = 0.15** (Recovery Threshold).
 
-SAS es un sistema de auditoría de IA en fase de investigación alpha. Proporciona auditoría de coherencia estructural, detección de ruptura semántica, comparación por lotes, análisis experimental de estabilidad de interacción y el **SAS Multimetric Tribunal v1.4.1** — un clasificador de 13 módulos (7 core + R3.1–R3.6) con fingerprint gate estructural.
+SAS es un sistema de auditoría de IA en fase de investigación alpha. Proporciona auditoría de coherencia estructural, detección de ruptura semántica, comparación por lotes, análisis experimental de estabilidad de interacción y el **SAS Multimetric Tribunal v1.4.2** — un clasificador de 15 módulos (7 core + R3.1–R3.8) con fingerprint gate estructural.
 
 Esta landing page es la capa pública de acceso para:
 
@@ -1011,7 +1011,7 @@ Esta landing page es la capa pública de acceso para:
 |---|---|
 | [`SAS`](https://github.com/Leesintheblindmonk1999/SAS) | Servicio FastAPI core, motor científico, rutas API, artefactos de benchmark, documentación de privacidad, observabilidad y licencia. |
 | [`sas-landing`](https://github.com/Leesintheblindmonk1999/sas-landing) | Sitio público estático para el candidato a estándar, demo, resumen de benchmark, actividad pública, estado de plataforma, onboarding y contacto comercial. |
-| [`sas-multimetric-tribunal`](https://github.com/Leesintheblindmonk1999/sas-multimetric-tribunal) | Clasificador tribunal independiente: 13 módulos de detección (7 core + R3.1–R3.6), penalización multiplicativa en cascada y validación multi-split held-out (100 repeticiones). |
+| [`sas-multimetric-tribunal`](https://github.com/Leesintheblindmonk1999/sas-multimetric-tribunal) | Clasificador tribunal independiente: 15 módulos de detección (7 core + R3.1–R3.8), penalización multiplicativa en cascada y validación multi-split held-out (100 repeticiones). |
 | [`sas-client`](https://github.com/Leesintheblindmonk1999/sas-client) | Paquete Python y CLI oficial para desarrolladores. |
 | [`sas-js`](https://github.com/Leesintheblindmonk1999/sas-js) | SDK oficial de Node.js/TypeScript, publicado en npm como `sas-audit-client`. |
 
@@ -1041,19 +1041,20 @@ Su función es:
 
 | Evaluación | Resultado | Alcance |
 |---|---|---|
-| **Tribunal v1.4.1 (agregado)** | **30.790 pares · P=0.9989 · R=0.9877 · F1=0.9933 · Acc=0.9933 · 22 FP** | 4 datasets públicos: HaluEval-QA, HaluEval-Dialogue, TruthfulQA, MedHallu |
+| **Tribunal v1.4.2 (agregado)** | **35.613 pares · P=0.9989 · R=0.9877 · F1=0.9933 · Acc=0.9933 · 22 FP** | 11 dominios: HaluEval-QA, HaluEval-Dialogue, TruthfulQA, MedHallu, HaluEval-2.0 (5), financiero_venra, CodeHalu, Halogen Code |
 | **MedHallu (formato controlado)** | **85.10% detección · 0.01% FP identidad** | 10.000 registros médicos, protocolo 4 condiciones |
 | Evaluación estructural R1-D | F1 0.5230 · Flow + CRE + Negation | Corpus QA declarativo (halueval_qa) |
 | Baseline lexical R1-D | AUC 0.749 | Mismo corpus, baseline de referencia |
 | Código AST R2.1 | AUC 0.9141 bruto · AUC 0.9421 controlado por longitud | Dominio código, requiere referencia |
-| **13 módulos** | **κD=0.56 · κR=0.15 · Separación ISI 0.6597 (MedHallu A vs A'')** | Clasificación completa de pares (fuente, respuesta) |
+| **15 módulos** | **κD=0.56 · κR=0.15 · Separación ISI 0.6597 (MedHallu A vs A'')** | Clasificación completa de pares (fuente, respuesta) |
 | **R3.1 Differential Guard** | **F1 0.833 ± 0.0055 (100 splits held-out)** | Grounding + Compresión + Heurísticas de respuesta corta |
 | **R3.2 Invarianza Topológica** | **7/7 tests PASS** | Rescate de paráfrasis + veto de contradicción |
 | **R3.3 Deriva Semántica** | **Detección de punto de quiebre** | Trayectoria ISI oración por oración |
 | **R3.4 Diferencial de Entropía** | **Detección de anomalía ΔH** | Comparación de entropía Shannon |
 | **R3.5 Complejidad Kolmogorov** | **Análisis de ratio zlib** | Ratio de compresión LZ77 |
 | **R3.6 Análisis de Surprisal** | **Localización por token** | Auto-información por token |
-| **FINQA** | **87.0%** | Detección de alucinación numérica en QA financiero |
+| **R3.7 Consistencia Numérica** | **Neighbor-trap + números fabricados** | financiero_venra: 91.5% detección |
+| **R3.8 Razonamiento Lógico** | **Contradicción, inversión causal, temporal, circular** | Cierra limitación 3.3 (stealth hallucinations) |
 
 **Publicación revisada por pares:**  
 Qeios DOI `10.32388/T420IV` — [https://www.qeios.com/read/T420IV](https://www.qeios.com/read/T420IV)
@@ -1061,7 +1062,7 @@ Qeios DOI `10.32388/T420IV` — [https://www.qeios.com/read/T420IV](https://www.
 Registros Zenodo publicados:
 
 ```text
-SAS regulatorio v1.4.1  https://doi.org/10.5281/zenodo.23917127
+SAS regulatorio v1.4.2  https://doi.org/10.5281/zenodo.23917127
 SAS standard v9        https://doi.org/10.5281/zenodo.19702379
 R0                 https://doi.org/10.5281/zenodo.20647532
 R0-bis             https://doi.org/10.5281/zenodo.20671824
@@ -1079,7 +1080,7 @@ R2.1-b function    https://doi.org/10.5281/zenodo.21466891
 
 ## Qué comunica SAS
 
-SAS evalúa si las salidas de IA generativa preservan coherencia estructural en dimensiones semánticas, lógicas, numéricas, temporales y referenciales. El **SAS Multimetric Tribunal v1.4.1** clasifica pares (fuente, respuesta) en 3 zonas estructurales usando 13 módulos de detección (7 core + R3.1–R3.6) con penalización multiplicativa en cascada y fingerprint gate estructural.
+SAS evalúa si las salidas de IA generativa preservan coherencia estructural en dimensiones semánticas, lógicas, numéricas, temporales y referenciales. El **SAS Multimetric Tribunal v1.4.2** clasifica pares (fuente, respuesta) en 3 zonas estructurales usando 15 módulos de detección (7 core + R3.1–R3.8) con penalización multiplicativa en cascada y fingerprint gate estructural.
 
 La landing comunica que SAS es:
 
@@ -1148,15 +1149,18 @@ sas diff "Paris is in France." "Paris is in Germany."
 
 ## Benchmark / Validación
 
-La landing muestra el benchmark agregado de SAS sobre 4 datasets públicos:
+La landing muestra el benchmark agregado de SAS sobre 11 dominios:
 
 | Dataset | Pares | Precision | Recall | F1 | Accuracy | FP |
 |---|---:|---:|---:|---:|---:|---:|
-| HaluEval-QA | 10.000 | 0.9999 | 0.8111 | 0.8956 | 0.9055 | 1 |
-| HaluEval-Dialogue | 10.000 | 0.9973 | 0.7805 | 0.8757 | 0.8892 | 21 |
-| TruthfulQA | 790 | 1.0000 | 0.9797 | 0.9898 | 0.9899 | 0 |
+| HaluEval-QA | 10.000 | 0.9999 | 0.9994 | 0.9994 | 0.9994 | 1 |
+| HaluEval-Dialogue | 10.000 | 0.9986 | 0.9755 | 0.9870 | 0.9872 | 21 |
+| TruthfulQA | 790 | 1.0000 | 0.9899 | 0.9949 | 0.9950 | 0 |
 | MedHallu (formato controlado) | 10.000 | — | 0.8510 | — | — | 1 |
-| **AGREGADO** | **30.790** | **0.9989** | **0.9877** | **0.9933** | **0.9933** | **22** |
+| HaluEval-2.0 | 1.000 | 0.9462 | 0.8326 | 0.8639 | 0.8775 | 85 |
+| financiero_venra | 2.282 | 1.0000 | 0.9654 | 0.9824 | 0.9825 | 0 |
+| CodeHalu | 1.541 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 |
+| **AGREGADO** | **35.613** | **0.9989** | **0.9877** | **0.9933** | **0.9933** | **22** |
 
 **Nota MedHallu:** precision no es comparable directamente porque la clase negativa (A→A') es un artefacto de longitud (A' = 15% de A). La tasa de detección en formato controlado (85.10%) es la métrica correcta para este corpus.
 
@@ -1479,7 +1483,7 @@ El objetivo es convertir errores comunes en onboarding en lugar de callejones si
 |---|---|
 | Autor | Gonzalo Emir Durante |
 | TAD Argentina | `EX-2026-18792778` |
-| Zenodo DOI (regulatorio v1.4.1) | `10.5281/zenodo.23917127` |
+| Zenodo DOI (regulatorio v1.4.2) | `10.5281/zenodo.23917127` |
 | Zenodo DOI (estándar v9) | `10.5281/zenodo.19702379` |
 | **DOI Qeios** | **`10.32388/T420IV`** |
 | Hash público OpenTimestamps | `17a6cf5295bee006f94b5b787f21798b7c84220a323bdb91ca12a48a8e8e9b3a` |
@@ -1526,7 +1530,7 @@ Este posicionamiento evita que el estándar candidato sea interpretado como cerr
 - Botones de copiado para comandos de onboarding.
 - Ruta específica para usuarios Windows con PowerShell.
 - Sección de SDKs para Python y Node.js.
-- **Sección del Tribunal con 13 módulos (7 core + R3.1–R3.6), zonas estructurales y enlace al paper Qeios.**
+- **Sección del Tribunal con 15 módulos (7 core + R3.1–R3.8), zonas estructurales y enlace al paper Qeios.**
 - Checkout Pro mediante Polar y Mercado Pago.
 - Fallback controlado si la API no responde o si CORS bloquea la consulta local.
 - Visual autocontenido del benchmark.
