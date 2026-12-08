@@ -14,7 +14,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23917127-blue?style=for-the-badge)](https://doi.org/10.5281/zenodo.23917127)
 [![Qeios Paper](https://img.shields.io/badge/Qeios-10.32388%2FT420IV-purple?style=for-the-badge)](https://www.qeios.com/read/T420IV)
 [![License](https://img.shields.io/badge/License-GPL--3.0%20%2B%20Durante%20Invariance-purple?style=for-the-badge)](https://github.com/Leesintheblindmonk1999/SAS)
-[![Benchmark](https://img.shields.io/badge/30%2C790%20pairs-F1%200.9933-success?style=for-the-badge)](#benchmark--validation)
+[![Benchmark](https://img.shields.io/badge/35%2C613%20pairs-F1%200.9933-success?style=for-the-badge)](#benchmark--validation)
 [![Tribunal](https://img.shields.io/badge/Tribunal-v1.4.2-ffd700?style=for-the-badge)](https://github.com/Leesintheblindmonk1999/SAS-API)
 
 </div>
@@ -37,7 +37,7 @@
 
 `/sas-landing` is the official public landing page for **SAS — Symbiotic Autoprotection System** and its core thresholds **κD = 0.56** (Durante Constant) and **κR = 0.15** (Recovery Threshold).
 
-SAS is a **research-alpha** defensive AI auditing system. It provides structural coherence auditing, semantic rupture detection, batch comparison workflows, experimental interaction stability analysis, and the **SAS Multimetric Tribunal v1.4.2** — a 15-module cascading classifier (7 core + R3.1–R3.8) with structural fingerprint gate, evaluated across 9 domains including code.
+SAS is a **research-alpha** defensive AI auditing system. It provides structural coherence auditing, semantic rupture detection, batch comparison workflows, experimental interaction stability analysis, and the **SAS Multimetric Tribunal v1.4.2** — a 15-module cascading classifier (7 core + R3.1–R3.8) with structural fingerprint gate, evaluated across 11 domains (9 prosa + 2 code).
 
 This landing page is the public access layer for:
 
@@ -103,12 +103,12 @@ Its purpose is to:
 
 | Evaluation | Result | Scope |
 |---|---|---|
-| **Tribunal v1.4.2 (aggregate)** | **30,790+ pairs · P=0.9989 · R=0.9877 · F1=0.9933 · Acc=0.9933 · 22 FP** | 9 domains: HaluEval-QA, HaluEval-Dialogue, TruthfulQA, MedHallu, financiero_venra, +5 HaluEval-2.0 domains |
+| **Tribunal v1.4.2 (aggregate)** | **35,613+ pairs · P=0.9989 · R=0.9877 · F1=0.9933 · Acc=0.9933 · 22 FP** | 11 domains: HaluEval-QA, HaluEval-Dialogue, TruthfulQA, MedHallu, HaluEval-2.0 (5), financiero_venra, CodeHalu, Halogen Code |
 | **MedHallu (format-controlled)** | **85.10% detection · 0.01% identity FP** | 10,000 medical records, 4-condition protocol |
 | R1-D structural evaluation | F1 0.5230 · Flow + CRE + Negation | Declarative QA corpus (halueval_qa) |
 | R1-D lexical baseline | AUC 0.749 | Same corpus, reference baseline |
 | R2.1 code AST | AUC 0.9141 raw · AUC 0.9421 length-controlled | Code domain, reference required |
-| **14 modules** | **κD=0.56 · κR=0.15 · ISI separation 0.6597 (MedHallu A vs A'')** | Full (source, response) pair classification |
+| **15 modules** | **κD=0.56 · κR=0.15 · ISI separation 0.6597 (MedHallu A vs A'')** | Full (source, response) pair classification |
 | **R3.1 Differential Guard** | **F1 0.833 ± 0.0055 (100 held-out splits)** | Grounding + Compression + Short-response heuristics |
 | **R3.2 Topological Invariance** | **7/7 tests PASS** | Paraphrase rescue + contradiction veto |
 | **R3.3 Semantic Drift** | **Break point detection** | Sentence-by-sentence ISI trajectory |
@@ -116,6 +116,7 @@ Its purpose is to:
 | **R3.5 Kolmogorov Complexity** | **zlib ratio analysis** | LZ77 compression ratio |
 | **R3.6 Surprisal Analysis** | **Token-level localization** | Per-token self-information |
 | **R3.7 Numeric Consistency** | **Neighbor-trap + fabricated-number detection** | financiero_venra: 91.5% numeric_neighbor_trap detection |
+| **R3.8 Logical Reasoning** | **Contradiction, causal inversion, temporal, circular** | Closes limitation 3.3 (stealth hallucinations) |
 
 Published Zenodo records:
 
@@ -141,7 +142,7 @@ Qeios DOI `10.32388/T420IV` — [https://www.qeios.com/read/T420IV](https://www.
 
 ## What SAS Communicates
 
-SAS evaluates whether generative AI outputs preserve structural coherence across semantic, logical, numerical, temporal, and reference-related dimensions. The **SAS Multimetric Tribunal v1.4.2** classifies (source, response) pairs into 3 structural zones using 14 detection modules (7 core + R3.1–R3.7) with cascading multiplicative penalty and structural fingerprint gate, evaluated across 9 domains.
+SAS evaluates whether generative AI outputs preserve structural coherence across semantic, logical, numerical, temporal, and reference-related dimensions. The **SAS Multimetric Tribunal v1.4.2** classifies (source, response) pairs into 3 structural zones using 15 detection modules (7 core + R3.1–R3.8) with cascading multiplicative penalty and structural fingerprint gate, evaluated across 11 domains including code.
 
 The landing communicates that SAS is:
 
